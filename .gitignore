@@ -1,0 +1,16 @@
+# Editor settings and build artifacts
+.DS_Store
+Thumbs.db
+node_modules/
+coverage/
+RecipeLens.html
+# Personal exports and generated reviews
+.env
+.env.*
+private/
+*.recipe.json
+!examples/original.recipe.json
+!examples/revised.recipe.json
+recipe-review.*
+*.zip
+*.log

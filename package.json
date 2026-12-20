@@ -1,0 +1,16 @@
+{
+  "name": "workato-recipe-analyzer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Workato recipe reviews and input-free Markdown or JSON reports.",
+  "license": "MIT",
+  "author": "metturupesh",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "review": "node cli.cjs",
+    "standalone": "node scripts/standalone.cjs"
+  }
+}
