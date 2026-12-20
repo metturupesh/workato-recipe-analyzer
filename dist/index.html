@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Inspect a Workato recipe, review the steps that need attention and export findings. All checks run in your browser.">
+  <title>RecipeLens · Workato Recipe Analyzer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='m6 12 10-5 10 5-10 5zM6 18l10 5 10-5' stroke='white' stroke-linejoin='round' fill='none' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="analyzer.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="sitebar">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" fill="#5346e8" rx="12"/>
+          <path d="m8 25 12 6 12-6" fill="none" stroke="#bcb9ff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m8 19.7 12 6 12-6" fill="none" stroke="#dedafe" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7.4 14.2 20 7.9l12.6 6.3L20 20.6z" fill="#fff"/>
+        </svg>
+        <span>RecipeLens</span>
+      </div>
+      <span class="product">Workato Recipe Analyzer</span>
+      <div class="spacer"></div>
+      <span class="private"><i data-icon="shield"></i>Local analysis</span>
+      <button class="quiet" id="guide"><i data-icon="book"></i>Guide</button>
+    </div>
+  </header>
+  <noscript>This analyzer needs JavaScript to read recipe files locally.</noscript>
+  <main class="wrap">
+    <section id="heading" aria-labelledby="recipe-name">
+      <div class="identity">
+        <div class="titleline"><h1 id="recipe-name" tabindex="-1"></h1><span class="sample" id="sample-label">Sample</span></div>
+        <div class="source"><i data-icon="file"></i><span id="filename"></span><span class="dot">·</span><button class="textbtn" id="view">View JSON</button></div>
+      </div>
+      <div class="actions">
+        <button id="export" class="btn"><i data-icon="download"></i>Export report</button>
+        <button id="import" class="btn solid"><i data-icon="upload"></i>Import recipe</button>
+      </div>
+    </section>
+    <section class="panel summary" aria-label="Analysis summary">
+      <div class="scores">
+        <div id="ring"></div>
+        <div><button class="score-label" id="explain">Quality score<i data-icon="info"></i></button><div id="rating"></div></div>
+      </div>
+      <div class="breakdown">
+        <div class="metric"><strong id="issues"></strong><span id="issues-unit">findings</span></div>
+        <div id="histogram" aria-hidden="true"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="app-summary">
+        <div class="metric"><strong id="app-total"></strong><span id="app-unit">apps</span></div>
+        <div id="apps"></div>
+      </div>
+    </section>
+    <div class="columns">
+      <aside class="panel workflow">
+        <div class="panel-heading">
+          <h2>Recipe flow</h2>
+          <span class="muted" id="step-count"></span>
+          <button class="iconbtn" id="toggle" aria-expanded="true" aria-controls="steps" aria-label="Toggle recipe flow"><i data-icon="down"></i></button>
+        </div>
+        <ol id="steps"></ol>
+      </aside>
+      <section class="panel inspector" aria-label="Review details">
+        <div class="panel-heading" id="details-top">
+          <div class="tabs" aria-label="Review type">
+            <button id="findingsTab" aria-pressed="true"><i data-icon="list"></i>Findings <span id="findings-count"></span></button>
+            <button id="docsTab" aria-pressed="false"><i data-icon="doc"></i>Documentation</button>
+          </div>
+          <label class="select-wrap" id="severity-wrap"><i data-icon="filter"></i><select id="severity" aria-label="Filter findings by severity"><option value="all">All levels</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select><i data-icon="down"></i></label>
+        </div>
+        <div id="step-filter" hidden></div>
+        <div id="review"></div>
+      </section>
+    </div>
+    <div class="bottom">
+      <span><i data-icon="lock"></i>Your recipe stays in this browser.</span>
+      <button id="alternate" class="textbtn"></button>
+    </div>
+  </main>
+  <div id="status" class="sr" role="status"></div>
+  <dialog id="dialog" aria-labelledby="modal-title">
+    <div class="dialog-title"><h2 id="modal-title"></h2><button id="close" class="iconbtn" aria-label="Close dialog"><i data-icon="x"></i></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+</body>
+</html>
