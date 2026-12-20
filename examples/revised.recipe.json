@@ -1,0 +1,81 @@
+{
+  "name": "Order fulfillment (revised)",
+  "code": {
+    "keyword": "trigger",
+    "provider": "shopify",
+    "name": "new_paid_order",
+    "as": "order",
+    "input": {},
+    "block": [
+      {
+        "keyword": "action",
+        "provider": "salesforce",
+        "name": "find_customer",
+        "input": {
+          "email": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"shopify\",\"line\":\"order\",\"path\":[\"email\"]}')}"
+        },
+        "number": 1,
+        "uuid": "demo-step-1"
+      },
+      {
+        "keyword": "try",
+        "block": [
+          {
+            "keyword": "action",
+            "provider": "rest",
+            "name": "send_order_batch",
+            "input": {
+              "method": "POST",
+              "url": "#{_dp('{\"pill_type\":\"property\",\"path\":[\"warehouse_url\"]}')}",
+              "headers": {},
+              "body": {
+                "order_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"shopify\",\"line\":\"order\",\"path\":[\"id\"]}')}",
+                "items": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"shopify\",\"line\":\"order\",\"path\":[\"line_items\"]}')}"
+              }
+            },
+            "number": 3,
+            "uuid": "demo-step-3"
+          },
+          {
+            "keyword": "action",
+            "provider": "shopify",
+            "name": "update_order_status",
+            "input": {
+              "order_id": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"shopify\",\"line\":\"order\",\"path\":[\"id\"]}')}",
+              "status": "processing"
+            },
+            "number": 4,
+            "uuid": "demo-step-4"
+          },
+          {
+            "keyword": "catch",
+            "provider": null,
+            "as": "order_error",
+            "input": {
+              "max_retry_count": "0"
+            },
+            "block": [
+              {
+                "keyword": "action",
+                "provider": "slack",
+                "name": "notify_operations",
+                "input": {
+                  "channel": "#{_dp('{\"pill_type\":\"property\",\"path\":[\"ops_channel\"]}')}",
+                  "text": "An order needs review."
+                },
+                "number": 6,
+                "uuid": "demo-step-6"
+              }
+            ],
+            "number": 5,
+            "uuid": "demo-step-5"
+          }
+        ],
+        "number": 2,
+        "uuid": "demo-step-2"
+      }
+    ],
+    "number": 0,
+    "uuid": "demo-step-0"
+  }
+}
